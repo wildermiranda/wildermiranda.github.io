@@ -67,10 +67,8 @@ export default function HomePage() {
               Atualmente direciono essa base para a análise de dados, resolvendo
               problemas de negócio com SQL, Python e Power BI. Construí uma
               solução de dados completa respondendo os questionamentos de uma
-              base de vendas de automóveis com consultas a um banco de dados{" "}
-              <b className="font-medium text-[#111111]">PostgreSQL</b> para
-              extração dos dados e um dashboard interativo com{" "}
-              <b className="font-medium text-[#111111]">Python</b> para
+              base de vendas de automóveis com consultas a um banco de dados PostgreSQL para
+              extração dos dados e um dashboard interativo com Python para
               visualização e exploração dos principais indicadores de desempenho,
               que você pode conferir no portfólio.
             </p>

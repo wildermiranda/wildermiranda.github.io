@@ -4,9 +4,18 @@ export interface ProjetoEspecificacao {
   href?: string;
 }
 
+export interface ProjetoImagem {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
 export interface ProjetoEtapa {
   label: string;
   description: string;
+  image?: ProjetoImagem;
 }
 
 export interface Projeto {
@@ -29,6 +38,105 @@ export interface Projeto {
 }
 
 export const PROJETOS: Projeto[] = [
+  {
+    slug: "analise-ecommerce-olist",
+    img: "/olist-dashboard.svg",
+    title: "Análise de E-commerce Olist",
+    shortDescription:
+      "Relatório em Power BI com dados de e-commerce da Olist, de 2016 a 2018: auditoria, ETL, modelo estrela, DAX e storytelling em um único projeto.",
+    lead: "Relatório em Power BI construído de ponta a ponta sobre dados de e-commerce da Olist, da auditoria dos dados ao dashboard, passando por ETL, modelagem e DAX.",
+    coverSrc: "/olist-dashboard.png",
+    coverAlt: "Visualização do Dashboard de E-commerce Olist no Power BI",
+    specifications: [
+      { label: "Tipo", value: "Relatório analítico em Power BI" },
+      {
+        label: "Ferramentas",
+        value: "Power BI, Power Query (M), DAX, modelagem dimensional",
+      },
+      {
+        label: "Contexto",
+        value: "Dataset público de e-commerce da Olist, de 2016 a 2018",
+      },
+      {
+        label: "Escopo",
+        value: "Auditoria de dados, ETL, modelagem, DAX e visualização",
+      },
+      {
+        label: "Dashboard",
+        value: "Abrir PDF do dashboard",
+        href: "/olist-dashboard.pdf",
+      },
+    ],
+    challenge: [
+      "Transformar a base pública de e-commerce da Olist, com pedidos, pagamentos, itens, produtos e avaliações entre setembro de 2016 e agosto de 2018, em um relatório que responda rápido: como a receita evoluiu, onde ela se concentra e como o cliente avalia a compra.",
+      "Antes de qualquer gráfico, os dados precisavam de auditoria. Inconsistências entre pedidos, pagamentos e datas de entrega distorceriam SLA, lead time e ticket médio se entrassem no modelo sem tratamento.",
+    ],
+    solution: {
+      paragraphs: [
+        "O projeto foi construído em nove camadas, da auditoria dos dados à narrativa do relatório:",
+      ],
+      steps: [
+        {
+          label: "Auditoria",
+          description:
+            "Testes de integridade entre pedidos e pagamentos encontraram 1 pedido entregue sem registro de pagamento e 8 pedidos com status delivered sem data de entrega.",
+        },
+        {
+          label: "Tratamento",
+          description:
+            "No Power Query, a coluna delivery_status classifica cada pedido como No Prazo, Em atraso, Não Aplicável ou Erro de Logística. As anomalias ficam isoladas sem apagar linhas do histórico, e categorias nulas viram “sem_categoria” para preservar a receita.",
+        },
+        {
+          label: "Modelagem",
+          description:
+            "Pedidos no centro do modelo, ligados a itens, pagamentos, avaliações, clientes e ao calendário. Os itens se conectam a vendedores e produtos, os clientes à dimensão de estados e os produtos à de categorias. Os relacionamentos são um para muitos, com filtro em direção única, exceto pedidos e clientes, que são um para um.",
+          image: {
+            src: "/modelagem-olist.png",
+            alt: "Diagrama do modelo de dados no Power BI, com as tabelas de pedidos, itens, pagamentos, avaliações, clientes, vendedores, produtos, estado, categoria e calendário e seus relacionamentos",
+            width: 1540,
+            height: 910,
+            caption: "Modelo de dados no Power BI.",
+          },
+        },
+        {
+          label: "Calendário",
+          description:
+            "Tabela calendar criada em DAX (1.096 dias), marcada como tabela de datas e ordenada por mês_nº. Ela substitui a hierarquia automática, que expunha nomes técnicos no tooltip. As datas de entrega usam relacionamentos inativos ativados com USERELATIONSHIP.",
+        },
+        {
+          label: "Categorias",
+          description:
+            "Os nomes técnicos da base, como moveis_sala, não servem para um relatório executivo. Usei o Claude como apoio para traduzir e nomear de forma amigável as 71 categorias originais e agrupá-las em macrocategorias, em vez de renomear uma a uma, o que otimizou meu tempo. O resultado virou a tabela dimensão categoria_produto: 74 nomes técnicos em 72 categorias, com pares de sufixo _2 unificados. Uma consulta com EXCEPT valida que nenhuma categoria ficou sem mapeamento, e a tabela segue editável, já que nomes e grupos são regras de negócio.",
+        },
+        {
+          label: "Medidas",
+          description:
+            "Medidas DAX alimentam os cinco indicadores do topo. O título que resume a concentração das 3 maiores categorias também é uma medida: usa ALL() no denominador, então o percentual respeita os filtros da página.",
+        },
+        {
+          label: "Mapa",
+          description:
+            "Shape Map com GeoJSON personalizado dos estados brasileiros, que reconhece nomes acentuados, como São Paulo, Paraná, Ceará e Goiás, sem regiões em branco.",
+        },
+        {
+          label: "Visualização",
+          description:
+            "Gráfico de receita e ticket médio com eixo em dois níveis (ano e mês), rótulos agrupados, meses abreviados, ordem cronológica e linha sem suavização. Filtros por ano, mês e categoria.",
+        },
+        {
+          label: "Narrativa",
+          description:
+            "Cada gráfico traz como título a conclusão que sustenta, como “A região Sudeste representa 65% da receita total”, e um subtítulo que explica o que está sendo medido.",
+        },
+      ],
+    },
+    result: [
+      "O relatório mostra que a receita cresceu pelo volume de pedidos, e não pelo valor de cada compra: o ticket médio ficou estável em torno de R$ 160. No total, foram R$ 15,4 milhões em 96.478 pedidos, com 91,88% entregues no prazo e nota média de 4,09.",
+      "A receita se concentra no Sudeste (65%) e nas três maiores categorias (25%), e 79% das avaliações estão nas notas 4 e 5.",
+      "Anomalias, regras de tratamento e decisões de modelagem ficaram documentadas, o que permite retomar qualquer etapa do projeto no futuro.",
+    ],
+    nextSlug: "gestao-de-contratos",
+  },
   {
     slug: "gestao-de-contratos",
     img: "/gestão-de-contratos.svg",
@@ -124,7 +232,7 @@ export const PROJETOS: Projeto[] = [
     result: [
       "Um painel interativo e dinâmico, construído sobre dados brutos e com o código-fonte disponível no GitHub.",
     ],
-    nextSlug: "gestao-de-contratos",
+    nextSlug: "analise-ecommerce-olist",
   },
 ];
 

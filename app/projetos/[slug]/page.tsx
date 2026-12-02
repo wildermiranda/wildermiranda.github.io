@@ -158,12 +158,31 @@ export default async function ProjetoPage({ params }: PageProps) {
               {projeto.solution.steps.map((step) => (
                 <li
                   key={step.label}
-                  className="grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,2fr)] gap-x-6 gap-y-[0.3rem] sm:gap-y-5"
+                  className="grid grid-cols-1 gap-y-[0.3rem]"
                 >
-                  <div className="text-[0.82rem] sm:text-[0.92rem] font-semibold sm:font-normal text-[#767676] sm:text-[#555555] tabular-nums">
+                  <div className="text-[0.82rem] font-semibold text-[#767676] tabular-nums">
                     {step.label}
                   </div>
                   <p>{step.description}</p>
+
+                  {step.image && (
+                    <figure className="mt-[0.7rem] min-w-0 mx-auto sm:max-w-[30rem]">
+                        <img
+                          src={step.image.src}
+                          alt={step.image.alt}
+                          width={step.image.width}
+                          height={step.image.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="block w-full h-auto bg-white rounded-[8px] sm:rounded-[10px] border border-[rgba(128,128,128,0.2)]"
+                        />
+                      {step.image.caption && (
+                        <figcaption className="mt-2 text-[0.8rem] sm:text-[0.85rem] text-[#767676]">
+                          {step.image.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  )}
                 </li>
               ))}
             </ol>
