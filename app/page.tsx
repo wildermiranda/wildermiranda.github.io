@@ -206,7 +206,7 @@ export default function HomePage() {
             {PROJETOS.map((projeto) => (
               <li key={projeto.slug} className="flex">
                 <Link
-                  href={`/projetos/${projeto.slug}`}
+                  href={`/cases/${projeto.slug}`}
                   className="group flex-1 flex flex-col gap-3 p-[1.1rem] sm:px-[1.3rem] sm:py-[1.2rem] rounded-[14px] sm:rounded-[16px] bg-[#f6f6f6] text-[#555555] no-underline"
                 >
                   <div className="flex-1 flex flex-col gap-[0.35rem]">

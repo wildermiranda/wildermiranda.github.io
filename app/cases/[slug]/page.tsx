@@ -213,7 +213,7 @@ export default async function ProjetoPage({ params }: PageProps) {
                 Próximo projeto
               </span>
               <Link
-                href={`/projetos/${nextProjeto.slug}`}
+                href={`/cases/${nextProjeto.slug}`}
                 className="inline-flex items-center min-h-[2.75rem] text-[#111111] underline decoration-[#c8c8c8] hover:decoration-current underline-offset-[3px]"
               >
                 {nextProjeto.title}

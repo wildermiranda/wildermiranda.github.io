@@ -12,6 +12,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
+  async redirects() {
+    return [
+      {
+        source: "/projetos/:slug",
+        destination: "/cases/:slug",
+        permanent: true,
+      },
+    ];
+  },
 };
+
+
 
 export default nextConfig;
