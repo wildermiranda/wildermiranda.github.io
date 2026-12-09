@@ -62,9 +62,9 @@ export const PROJETOS: Projeto[] = [
         value: "Auditoria de dados, ETL, modelagem, DAX e visualização",
       },
       {
-        label: "Dashboard",
-        value: "Abrir PDF do dashboard",
-        href: "/olist-dashboard.pdf",
+        label: "Vídeo",
+        value: "Assistir Vídeo",
+        href: "https://www.youtube.com/watch?v=IikusGIw8Gc",
       },
     ],
     challenge: [
