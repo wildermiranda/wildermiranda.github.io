@@ -147,9 +147,9 @@ export const PROJETOS: Projeto[] = [
     coverSrc: "/contratos.png",
     coverAlt: "Visualização do Dashboard de Gestão de Contratos",
     specifications: [
-      { label: "Tipo", value: "Dashboard interativo" },
+      { label: "Tipo", value: "Dashboard interativo no Excel (os dados da imagem são fictícios)" },
       { label: "Ferramentas", value: "Excel, Power Query, Tabela Dinâmica" },
-      { label: "Contexto", value: "Área comercial do Grupo GPS (Os dados da imagem são fictícios)" },
+      { label: "Contexto", value: "Área comercial do Grupo GPS" },
       {
         label: "Vídeo",
         value: "Assistir vídeo",

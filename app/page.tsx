@@ -34,7 +34,7 @@ export default function HomePage() {
           <a
             href="/Wilder Miranda.pdf"
             download="Wilder Miranda.pdf"
-            className="inline-flex items-center min-h-[2.75rem] sm:min-h-[2.5rem] mt-3 px-[1.1rem] sm:px-4 py-2 rounded-full bg-[#f6f6f6] hover:bg-[#ececec] text-[#949394] hover:text-[#111111] font-medium no-underline transition-colors"
+            className="inline-flex items-center min-h-[2.75rem] sm:min-h-[2.5rem] mt-3 px-[1.1rem] sm:px-4 py-2 rounded-full bg-[#f6f6f6] hover:bg-[#ececec] text-[#949394] font-medium no-underline transition-colors"
           >
             Baixar currículo
           </a>
@@ -56,21 +56,7 @@ export default function HomePage() {
           </h2>
           <div className="space-y-4">
             <p>
-              Analista com experiência em logística e na área comercial do Grupo
-              GPS, empresa especializada em serviços terceirizados. Como Analista
-              Comercial, desenvolvi uma ferramenta de automação em Excel que
-              reduziu em 80% o tempo de elaboração de propostas. Antes, como
-              Analista de Projetos, trabalhei com mapeamento de processos
-              (BPMN), Cronoanálise e indicadores para áreas técnicas e gestores.
-            </p>
-            <p>
-              Atualmente direciono essa base para a análise de dados, resolvendo
-              problemas de negócio com SQL, Python e Power BI. Construí uma
-              solução de dados completa respondendo os questionamentos de uma
-              base de vendas de automóveis com consultas a um banco de dados PostgreSQL para
-              extração dos dados e um dashboard interativo com Python para
-              visualização e exploração dos principais indicadores de desempenho,
-              que você pode conferir no portfólio.
+              Analista de dados formado em Análise e Desenvolvimento de Sistemas, com quase 3 anos no Grupo GPS em processos e área comercial. Criei uma automação em Excel que reduziu em 80% o tempo de elaboração de propostas e um painel que revelou 32% de contratos inconsistentes. Em projetos, uso SQL, Python e Power BI para resolver problemas de negócio.
             </p>
           </div>
         </section>
@@ -185,7 +171,7 @@ export default function HomePage() {
             ))}
           </div>
           <p className="text-[0.8rem] sm:text-[0.85rem] text-left sm:text-right text-[#767676]">
-            Grupo GPS
+            Um pouco sobre o dia a dia no Grupo GPS.
           </p>
         </section>
 
