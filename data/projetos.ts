@@ -149,7 +149,7 @@ export const PROJETOS: Projeto[] = [
     specifications: [
       { label: "Tipo", value: "Dashboard interativo" },
       { label: "Ferramentas", value: "Excel, Power Query, Tabela Dinâmica" },
-      { label: "Contexto", value: "Área comercial do Grupo GPS" },
+      { label: "Contexto", value: "Área comercial do Grupo GPS (Os dados da imagem são fictícios)" },
       {
         label: "Vídeo",
         value: "Assistir vídeo",
